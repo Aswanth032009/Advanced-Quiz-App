@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevQuiz Pro | Interactive Knowledge Assessment</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">DevQuiz<span>Pro</span></div>
+      <button id="view-leaderboard-btn" class="btn-secondary">🏆 Leaderboard</button>
+    </header>
+
+    <!-- 1. Start / Configuration Screen -->
+    <section id="start-screen" class="card active">
+      <h1>Test Your Technical Knowledge</h1>
+      <p class="subtitle">Select your preferences below to begin the timed assessment.</p>
+
+      <div class="form-group">
+        <label for="username">Player Name</label>
+        <input type="text" id="username" placeholder="Enter your name..." maxlength="20" required />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="category-select">Category</label>
+          <select id="category-select">
+            <option value="all">All Categories</option>
+            <option value="JavaScript">JavaScript</option>
+            <option value="Web Architecture">Web Architecture</option>
+            <option value="Computer Science">Computer Science</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="difficulty-select">Difficulty</label>
+          <select id="difficulty-select">
+            <option value="all">All Levels</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="start-btn" class="btn-primary">Start Quiz</button>
+    </section>
+
+    <!-- 2. Quiz Screen -->
+    <section id="quiz-screen" class="card">
+      <div class="quiz-meta">
+        <span id="question-tracker">Question 1 of 5</span>
+        <span id="category-badge" class="badge">JavaScript</span>
+        <span id="timer-display" class="timer">⏱️ 15s</span>
+      </div>
+
+      <div class="progress-bar-container">
+        <div id="timer-bar" class="progress-bar"></div>
+      </div>
+
+      <h2 id="question-text">Question goes here...</h2>
+
+      <div id="options-container" class="options-grid">
+        <!-- Options injected dynamically via JS -->
+      </div>
+
+      <div class="quiz-footer">
+        <button id="next-btn" class="btn-primary" disabled>Next Question</button>
+      </div>
+    </section>
+
+    <!-- 3. Results Screen -->
+    <section id="result-screen" class="card">
+      <h1>Quiz Completed!</h1>
+      <div class="score-circle">
+        <span id="final-score">0</span>
+        <small id="score-percentage">0%</small>
+      </div>
+      <p id="result-message" class="subtitle"></p>
+
+      <div class="result-actions">
+        <button id="review-btn" class="btn-secondary">Review Answers</button>
+        <button id="restart-btn" class="btn-primary">Play Again</button>
+      </div>
+
+      <!-- Review Section (Hidden by default) -->
+      <div id="review-container" class="review-list hidden">
+        <h3>Detailed Answer Review</h3>
+        <div id="review-items"></div>
+      </div>
+    </section>
+
+    <!-- 4. Leaderboard Screen -->
+    <section id="leaderboard-screen" class="card">
+      <h1>🏆 Top Performers</h1>
+      <p class="subtitle">Saved locally in your browser</p>
+      
+      <ul id="leaderboard-list" class="leaderboard-list">
+        <!-- Scores injected via JS -->
+      </ul>
+
+      <div class="result-actions">
+        <button id="clear-scores-btn" class="btn-danger">Clear History</button>
+        <button id="back-home-btn" class="btn-primary">Back to Home</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
